@@ -3,7 +3,6 @@ import { Open_Sans } from "next/font/google";
 import "./globals.css";
 import { PostHogWrapper } from "@/components/PostHogWrapper";
 import Tag from "@/tag/Tag";
-import { ThemeProvider } from "@/providers/themeProvider/ThemeProvider";
 
 const openSans = Open_Sans({
   variable: "--font-open-sans",
@@ -47,21 +46,8 @@ export default function RootLayout({
     <html lang="en">
       <PostHogWrapper>
         <body className={openSans.variable}>
-          <ThemeProvider
-            defaultButtonVariant="text-stagger"
-            defaultTextAnimation="entrance-slide"
-            borderRadius="rounded"
-            contentWidth="default"
-            sizing="default"
-            background="default"
-            cardStyle="default"
-            primaryButtonStyle="default"
-            secondaryButtonStyle="default"
-            showBlurBottom={false}
-          >
-            <Tag />
-            {children}
-          </ThemeProvider>
+          <Tag />
+          {children}
         
         <script
           dangerouslySetInnerHTML={{

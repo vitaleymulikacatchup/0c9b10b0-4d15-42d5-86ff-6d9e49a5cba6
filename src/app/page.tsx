@@ -1,5 +1,6 @@
-"use client"
+"use client";
 
+import { ThemeProvider } from "@/providers/themeProvider/ThemeProvider";
 import NavbarStyleApple from '@/components/navbar/NavbarStyleApple/NavbarStyleApple';
 import HeroSplit from '@/components/sections/hero/HeroSplit';
 import TagAbout from '@/components/sections/about/TagAbout';
@@ -13,7 +14,18 @@ import { Award, ChefHat, Clock, MessageCircle, Sparkles, Star, TrendingUp, Users
 
 export default function SushiPage() {
   return (
-    <>
+    <ThemeProvider
+      defaultButtonVariant="text-stagger"
+      defaultTextAnimation="entrance-slide"
+      borderRadius="rounded"
+      contentWidth="medium"
+      sizing="medium"
+      background="circleGradient"
+      cardStyle="glass-elevated"
+      primaryButtonStyle="gradient"
+      secondaryButtonStyle="glass"
+      showBlurBottom={false}
+    >
       {/* Navigation */}
       <div id="nav" data-section="nav">
         <NavbarStyleApple
@@ -287,6 +299,6 @@ export default function SushiPage() {
           ]}
         />
       </div>
-    </>
+    </ThemeProvider>
   );
 }
